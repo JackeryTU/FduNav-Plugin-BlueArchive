@@ -1,0 +1,32 @@
+{
+  "apiVersion": 1,
+  "id": "org.fdunav.community.bluearchive",
+  "name": "蔚蓝校园 UI",
+  "version": "1.0.0",
+  "description": "蔚蓝档案风格的 FduNav 整窗主题，提供底部导航、浅蓝设置面板和点击光效。",
+  "permissions": [
+    "accounts",
+    "appInfo",
+    "calendar",
+    "campusCard",
+    "chat",
+    "dailyReport",
+    "generalSettings",
+    "library",
+    "llm",
+    "mail",
+    "memory",
+    "messagePreferences",
+    "notices",
+    "notificationSettings",
+    "plugins",
+    "research",
+    "sources",
+    "timetable",
+    "todos",
+    "weather"
+  ],
+  "views": {
+    "app": "index.html"
+  }
+}

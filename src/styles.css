@@ -1,0 +1,160 @@
+:root[data-theme] {
+    color-scheme: light;
+    --color-text-primary: #183856;
+    --color-text-secondary: #435e76;
+    --color-text-muted: #526e85;
+    --color-bg-canvas: #eaf4ff;
+    --color-bg-surface: white;
+    --color-bg-subtle: #f1f7fc;
+    --color-bg-selected: #d4f3ff;
+    --color-bg-hover: #eaf4ff;
+    --color-border-default: #bdd6e6;
+    --color-border-subtle: #dcebf5;
+    --color-accent: #006ea2;
+    --color-focus: #0079ac;
+    --color-link: #006c9b;
+    --font-family-sans: "Microsoft YaHei UI", "PingFang SC", sans-serif;
+    --sky: #72daff;
+    --gold: #ffd340;
+}
+.archive-app {
+    isolation: isolate;
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: 60px minmax(0,1fr) 72px;
+    grid-template-columns: minmax(0,1fr);
+    background: #def3ff url(/background/Scenario_Bg.png) center/cover;
+}
+.archive-app::before,.archive-app::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background: url(/background/UITex_BGPoliLight_1.png) center/cover;
+    animation: light 1.25s ease-in-out infinite alternate;
+}
+.archive-app::after {
+    animation-direction: alternate-reverse;
+    background-image: url(/background/UITex_BGPoliLight_4.png);
+}
+@keyframes light {from {opacity:.2} to {opacity:.5}}
+.archive-window,.archive-window-controls,.archive-identity,.ba-tools,.ba-nav {
+    display: flex;
+    align-items: center;
+}
+.archive-window {
+    background: linear-gradient(120deg,#c5eeff 6%,#fff 6% 20%,#eaf8ff 20% 22%,#fff 22% 24%,#ffffffdc 24%);
+    box-shadow: 0 3px 14px #19467720;
+    padding-left: 16px;
+}
+.archive-identity {flex:1;height:100%;margin-right:112px}
+.archive-identity img {height:56px;max-width:100%;object-fit:contain}
+.archive-window-controls {height:100%}
+.ba-tools {position:absolute;top:10px;right:146px;gap:6px}
+.ba-tools>button,.archive-icon-button {
+    display:grid;place-items:center;width:40px;height:40px;
+    background:white;border:1px solid #c2ddec;border-radius:10px;color:inherit;
+}
+.ba-tools>button[aria-pressed=true],.ba-tools>button:hover {background:var(--sky)}
+.archive-content.main-content {padding:16px clamp(12px,3vw,52px);outline:none}
+.archive-content:has(.archive-plugin-page) {padding:0}
+.archive-plugin-page,.archive-settings,.archive-settings-layout {height:100%}
+.archive-state {display:grid;place-content:center;height:100%;text-align:center}
+.archive-window-error {position:fixed;top:60px;left:15%;right:15%;background:white;color:var(--color-danger);z-index:20;padding:12px}
+.ba-nav {
+    overflow-x:auto;gap:6px;padding:4px 12px;
+    background:#f7fcfff2;border-top:3px solid white;
+    box-shadow:0 -6px 24px #204a7620;
+}
+.ba-nav button {
+    flex:1 0 78px;position:relative;isolation:isolate;height:54px;
+    border:none;background:transparent;color:inherit;white-space:nowrap;
+    display:flex;align-items:center;justify-content:center;gap:7px;font-weight:800;
+}
+.ba-nav button::before {
+    content:"";position:absolute;inset:0;z-index:-1;transform:skew(-10deg);
+    border-radius:8px;background:#eaf4ff;
+}
+.ba-nav button:hover::before {background:white}
+.ba-nav [aria-current]::before {background:var(--sky);box-shadow:inset 0 -5px var(--gold)}
+.ba-nav .icon {width:23px;height:23px;filter:drop-shadow(1px 2px white)}
+.ba-nav i {width:8px;height:8px;background:#e14632;border-radius:50%}
+.archive-settings-layout {
+    display:grid;grid-template-columns:174px minmax(0,1fr);overflow:hidden;
+    background:#ffffffee;border-radius:14px;box-shadow:0 5px 20px #1e406522;
+}
+.archive-settings-tabs,.archive-settings-panel {overflow:auto;padding:12px;background:#eaf4ff}
+.archive-settings-panel {background:#f7fbff;padding:clamp(14px,2vw,32px)}
+.archive-settings-tabs button {
+    display:flex;align-items:center;gap:10px;width:100%;padding:11px 9px;
+    margin-bottom:4px;background:transparent;color:inherit;border:none;border-radius:7px;font-weight:700;
+}
+.archive-setting-code {font:italic bold 12px monospace;color:#54708a}
+.archive-settings-tabs button:hover:enabled {background:#ffffff99}
+.archive-settings-tabs [aria-selected=true] {background:white;box-shadow:inset 5px 0 var(--sky),0 3px 7px #264b6815}
+:is(.archive-content,dialog) .primary-button {
+    background:var(--sky);color:#183856;border-color:transparent;font-weight:750;
+}
+:is(.archive-content,dialog) .primary-button:hover:enabled {background:var(--gold);color:#183856}
+.archive-content .secondary-button {background:white;color:inherit;border:1px solid var(--color-border-default)}
+.archive-content :is(input,textarea,select):focus-visible,button:focus-visible {outline:2px solid var(--color-focus);outline-offset:-2px}
+.archive-content :is(.panel,.dashboard-widget,.settings-section) {
+    border-radius:12px;border-top:3px solid var(--sky);box-shadow:0 4px 12px #19335512;
+}
+dialog {border-radius:14px;background:linear-gradient(125deg,#dcf4ff 5%,white 5% 9%,#eaf4ff 9% 11%,white 11%)}
+dialog::backdrop {background:#112f5270}
+dialog h2 {text-align:center}
+dialog h2::after {content:"";display:block;width:38px;height:4px;background:var(--gold);margin:6px auto}
+@media(max-width:850px){
+    .ba-nav button {flex-direction:column;gap:2px;flex-basis:60px;font-size:12px}
+    .archive-settings-layout {grid-template-columns:148px minmax(0,1fr)}
+    .archive-setting-code {display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+    :is(.ba-nav,.archive-settings-tabs) button,.primary-button,.secondary-button {transition:scale 167ms,background-color 167ms}
+    :is(.ba-nav,.archive-settings-tabs) button:active:enabled,button.primary-button:active:enabled,button.secondary-button:active:enabled {scale:.95}
+}
+@media(prefers-reduced-motion:reduce){
+    .archive-app::before,.archive-app::after {animation:none;opacity:.3}
+}
+
+
+.archive-content .dashboard-widget {
+    background: linear-gradient(120deg,transparent 82%,#eaf6ff80 82% 89%,transparent 89%),
+                linear-gradient(45deg,#daf6ff 14px,white 14px);
+}
+.dashboard-widget-heading h2 {
+    position:relative;
+    isolation:isolate;
+    padding:5px 19px 5px 10px;
+    color:white;
+}
+.dashboard-widget-heading h2::before {
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(90deg,#204567 90%,#72daff 90%);
+    border-radius:5px;transform:skew(-10deg);
+}
+.dashboard-widget-heading h2 .icon {color:var(--sky)}
+.archive-settings-tabs .archive-setting-label {white-space:nowrap}
+.archive-settings-tabs button {gap:7px}
+.archive-settings-panel [role=alert] button {
+    background:white;color:#244565;border:1px solid #c3d9eb;border-radius:6px;margin-inline:8px;
+}
+.archive-window .window-close:hover:enabled {color:var(--color-danger);background:#eaf4ff}
+
+/* This skin uses a fixed light palette. */
+.general-setting-group.theme-options { display: none; }
+
+/* Let the wallpaper show through panel gaps and rounded corners. */
+.archive-content :is(.chat-workspace, .mailbox-workspace) { background: transparent; }
+
+/* Keep dashboard scrolling inside the grid row between the two bars. */
+html:has(.archive-content .dashboard-page) {
+    overflow: hidden;
+}
+.archive-content:has(.dashboard-page) {
+    position: relative;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+}
